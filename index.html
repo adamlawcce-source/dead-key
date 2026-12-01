@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0B0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Dead Key</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar -->
+    <div id="topbar">
+      <span id="app-name">DEAD KEY</span>
+      <div id="speed-control">
+        <button class="speed-btn" data-speed="slow" aria-label="Slow speed">Slow</button>
+        <button class="speed-btn active" data-speed="normal" aria-label="Normal speed">Normal</button>
+        <button class="speed-btn" data-speed="fast" aria-label="Fast speed">Fast</button>
+      </div>
+    </div>
+
+    <!-- Message area -->
+    <div id="message-area" role="region" aria-label="Message">
+      <div id="message-text" aria-live="polite"></div>
+      <div id="building-line">
+        <span id="building-label">Building: </span>
+        <span id="building-symbols" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- Main button -->
+    <button
+      id="morse-btn"
+      aria-label="Tap: short press for dot, long press for dash"
+      aria-describedby="btn-hint"
+    >
+      <span id="btn-hint">short = dot&nbsp;&nbsp;&nbsp;long = dash</span>
+      <span id="btn-flash" aria-hidden="true"></span>
+    </button>
+
+    <!-- Action bar -->
+    <div id="action-bar">
+      <button id="delete-btn" aria-label="Delete last letter">⌫ Delete</button>
+    </div>
+  </div>
+
+  <script src="morse-tables.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
