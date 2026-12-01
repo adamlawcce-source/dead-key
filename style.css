@@ -1,0 +1,253 @@
+/* Dead Key — Slice 1 styles */
+/* Design system: dark #0B0B0F, accent amber #FFB000, text off-white #F5F5F0 */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #0B0B0F;
+  --text: #F5F5F0;
+  --accent: #FFB000;
+  --accent-dim: #7a5400;
+  --danger: #FF4444;
+  --min-tap: 56px;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top bar ── */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #222;
+  flex-shrink: 0;
+}
+
+#app-name {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+#speed-control {
+  display: flex;
+  gap: 4px;
+}
+
+.speed-btn {
+  background: none;
+  border: 1px solid #444;
+  color: var(--text);
+  font-size: 18px;
+  padding: 6px 8px;
+  min-height: var(--min-tap);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: border-color 0.1s, color 0.1s;
+  font-family: inherit;
+}
+
+.speed-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.speed-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Message area ── */
+#message-area {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  overflow: hidden;
+}
+
+#message-text {
+  font-size: 36px;
+  line-height: 1.3;
+  word-break: break-word;
+  color: var(--text);
+  min-height: 1.3em;
+  letter-spacing: 0.05em;
+}
+
+#message-text.has-text {
+  color: var(--text);
+}
+
+/* Wrong sequence flash */
+#message-text.wrong-flash {
+  color: var(--accent);
+}
+
+#building-line {
+  font-size: 24px;
+  color: #888;
+  min-height: 1.4em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#building-label {
+  font-size: 18px;
+  color: #555;
+}
+
+#building-symbols {
+  color: var(--accent);
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  min-width: 2ch;
+  font-weight: bold;
+}
+
+/* ── Main Morse button ── */
+#morse-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 16px;
+  flex-shrink: 0;
+  min-height: 220px;
+  border: 3px solid var(--accent);
+  border-radius: 20px;
+  background: #12121a;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.08s, border-color 0.08s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  position: relative;
+  overflow: hidden;
+}
+
+#morse-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#btn-hint {
+  font-size: 20px;
+  color: #666;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* Flash overlay */
+#btn-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.08s;
+}
+
+#morse-btn.pressing {
+  background: #1e1a00;
+  border-color: var(--accent);
+}
+
+#morse-btn.pressing #btn-flash {
+  opacity: 0.15;
+}
+
+#morse-btn.flash-dot #btn-flash {
+  opacity: 0.6;
+  transition: opacity 0s;
+}
+
+#morse-btn.flash-dot-out #btn-flash {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+#morse-btn.flash-dash #btn-flash {
+  opacity: 0.4;
+  transition: opacity 0s;
+}
+
+#morse-btn.flash-dash-out #btn-flash {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* ── Action bar ── */
+#action-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px 16px;
+  flex-shrink: 0;
+}
+
+#delete-btn {
+  flex: 1;
+  min-height: var(--min-tap);
+  background: none;
+  border: 1px solid #444;
+  color: var(--text);
+  font-size: 20px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color 0.1s, color 0.1s;
+  padding: 12px;
+}
+
+#delete-btn:active,
+#delete-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+/* ── Letter accepted flash ── */
+#message-text.letter-flash {
+  color: var(--accent);
+}
+
+/* ── Responsive: allow button to grow on tall phones ── */
+@media (min-height: 700px) {
+  #morse-btn {
+    min-height: 260px;
+  }
+}
+
+@media (min-height: 900px) {
+  #morse-btn {
+    min-height: 320px;
+  }
+}
